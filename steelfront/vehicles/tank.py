@@ -75,14 +75,14 @@ class Tank:
         if isinstance(ammo_idx, int) and 0 <= ammo_idx < len(self.ammo_types):
             self.ammo_index = ammo_idx
 
-    def update_physics(self, dt, map_rects, now):
+    def update_physics(self, dt, map_rects, now, terrain=1.0):
         if self.dead:
             return
         spec = self.spec
         throttle = self.controls['throttle']
         steer = self.controls['steer']
-        target_speed = throttle * (spec.max_speed if throttle >= 0 else spec.reverse_speed)
-        accel = spec.accel if abs(target_speed) > abs(self.vel) else spec.accel * 1.6
+        target_speed = throttle * (spec.max_speed if throttle >= 0 else spec.reverse_speed) * terrain
+        accel = spec.accel * terrain if abs(target_speed) > abs(self.vel) else spec.accel * 1.6
         if target_speed > self.vel:
             self.vel = min(target_speed, self.vel + accel * dt)
         elif target_speed < self.vel:

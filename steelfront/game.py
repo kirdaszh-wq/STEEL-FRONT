@@ -67,6 +67,9 @@ class Game:
         self.damage_direction = None
         self.damage_indicator = 0.0
         self.minimap_enabled = True
+        self.paused = False
+        self._last_positions = {}
+        self._dust_timer = 0.0
         self.camera = [0, 0]
         self.you = {}
         self.ammo_list = []
@@ -299,6 +302,10 @@ class Game:
         if self.state == 'play':
             if event.key == pygame.K_ESCAPE:
                 self.disconnect()
+            elif event.key == pygame.K_p and self.mode == 'host' and self.game_mode == 'practice':
+                self.paused = not self.paused
+                if self.server:
+                    self.server.paused = self.paused
             elif event.key == pygame.K_TAB:
                 self.minimap_enabled = not self.minimap_enabled
             elif pygame.K_1 <= event.key <= pygame.K_9:
@@ -321,8 +328,36 @@ class Game:
         self.damage_indicator = max(0.0, self.damage_indicator - dt)
         now = time.monotonic()
         if self.state == 'play':
+            if self.paused:
+                return
+            self._spawn_dust(dt)
             self._send_controls(now)
             self._update_camera()
+
+    def _spawn_dust(self, dt):
+        self._dust_timer -= dt
+        if self._dust_timer > 0:
+            return
+        self._dust_timer = 0.07
+        positions = {}
+        if self.you and not self.you.get('dead'):
+            positions[self.local_id] = (self.you.get('x', 0), self.you.get('y', 0))
+        for player in self.players:
+            pid = player.get('id')
+            if pid and not player.get('dead'):
+                positions[pid] = (player.get('x', 0), player.get('y', 0))
+        for pid, (x, y) in positions.items():
+            last = self._last_positions.get(pid)
+            if last is None:
+                continue
+            moved = math.hypot(x - last[0], y - last[1])
+            if moved < 1.0:
+                continue
+            angle = math.atan2(y - last[1], x - last[0])
+            bx = x - math.cos(angle) * 26
+            by = y - math.sin(angle) * 26
+            self.effects.add('dust', bx, by, ttl=0.55)
+        self._last_positions = positions
 
     def _send_controls(self, now):
         if self.mode not in ('host', 'client') or not self.you:
@@ -399,7 +434,7 @@ class Game:
         nick = self.profile['name'] or 'Задайте ник'
         text(surface, f'Ник: {nick} (изменить: N)', 'ui', TEXT, (w // 2, 220), center=True)
         stats = self.profile
-        text(surface, f"Боёв: {stats.get('battles', 0)}   Фрагов: {stats.get('kills', 0)}",
+        text(surface, f"Боёв: {stats.get('battles', 0)}   Фрагов: {stats.get('kills', 0)}   Лучший бой: {stats.get('best_kills', 0)}",
              'small', TEXT_DIM, (w // 2, 248), center=True)
         buttons = [
             Button((w // 2 - 190, 300, 380, 56), 'Играть', lambda: self._goto('era')),
@@ -816,6 +851,12 @@ class Game:
         self.hud.draw(surface, you_state, self.players, self.scores, self.time_left)
         if self.error:
             text(surface, self.error, 'small', DANGER, (WIDTH // 2, 70), center=True)
+        if self.paused:
+            overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+            overlay.fill((10, 12, 10, 140))
+            surface.blit(overlay, (0, 0))
+            text(surface, 'ПАУЗА', 'title', ACCENT_BRIGHT, (WIDTH // 2, HEIGHT // 2 - 20), center=True)
+            text(surface, 'P — продолжить, Esc — выход в меню', 'small', TEXT, (WIDTH // 2, HEIGHT // 2 + 26), center=True)
 
     # ---------- вспомогательные UI ----------
     def _draw_buttons(self, surface, buttons):

@@ -157,8 +157,59 @@ def test_game_boots():
     game.state = 'play'
     game.mode = 'host'
     game.disconnect()
-    pygame.quit()
     print('game states render: ok')
+
+
+def test_battle_flow():
+    from steelfront.game import Game
+    from steelfront.maps.base import load_map
+    game = Game()
+    game.profile['name'] = 'Tester'
+
+    def click(idx):
+        game.buttons = []
+        game._draw()
+        game._click(game.buttons[idx].rect.center)
+
+    click(0)
+    click(0)
+    click(0)
+    game._draw()
+    click(len(game.buttons) - 1)
+    click(2)
+    click(2)
+    assert game.state == 'play', game.state
+    assert game.game_mode == 'practice'
+
+    m = load_map('wwii_eastern_front')
+    assert m.speed_factor_at(1300, 930) == 1.3
+    assert m.speed_factor_at(1310, 1490) == 0.4
+
+    class Keys:
+        def __getitem__(self, key):
+            return 1 if key in (pygame.K_w,) else 0
+
+    pygame.key.get_pressed = lambda: Keys()
+    pygame.mouse.get_pressed = lambda: (0, 0, 0)
+    dust = 0
+    for _ in range(200):
+        game._process_network()
+        game._update(0.016)
+        game._draw()
+        dust += sum(1 for e in game.effects.effects if e.kind == 'dust')
+    assert dust > 0, 'driving should raise dust'
+    assert game.you.get('x', 0) > 161, 'tank should move'
+
+    pygame.event.post(pygame.event.Event(pygame.KEYDOWN, {'key': pygame.K_p}))
+    game._process_events()
+    assert game.paused and game.server.paused
+    game._draw()
+    pygame.event.post(pygame.event.Event(pygame.KEYDOWN, {'key': pygame.K_p}))
+    game._process_events()
+    assert not game.paused
+    game.disconnect()
+    pygame.quit()
+    print('battle flow + terrain + pause: ok')
 
 
 if __name__ == '__main__':
@@ -168,4 +219,5 @@ if __name__ == '__main__':
     test_side_armor_weaker_than_front()
     test_server_join()
     test_game_boots()
+    test_battle_flow()
     print('ALL SMOKE TESTS PASSED')

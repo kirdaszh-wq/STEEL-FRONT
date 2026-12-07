@@ -5,6 +5,7 @@ from steelfront.eras.registry import DATA_DIR
 
 BLOCKS_MOVEMENT = {'building', 'ruin', 'rock', 'tree', 'bunker', 'wall'}
 DESTRUCTIBLE = {'ruin', 'tree'}
+SPEED_FACTORS = {'road': 1.3, 'mud': 0.7, 'water': 0.4}
 
 _cache = {}
 
@@ -18,6 +19,8 @@ class MapData:
         self.height = int(raw['height'])
         self.theme = raw.get('theme', 'field')
         self.raw_obstacles = raw.get('obstacles', [])
+        self.terrain = [(o['x'], o['y'], o['w'], o['h'], SPEED_FACTORS[o['type']])
+                        for o in self.raw_obstacles if o['type'] in SPEED_FACTORS]
         self.spawn_points = {team: [tuple(p) for p in pts] for team, pts in raw.get('spawn_points', {}).items()}
 
     @property
@@ -35,6 +38,11 @@ class MapData:
 
     def destructible_rects(self):
         return [(o['x'], o['y'], o['w'], o['h']) for o in self.raw_obstacles if o.get('hp')]
+
+    def speed_factor_at(self, x, y):
+        matched = [f for rx, ry, rw, rh, f in self.terrain
+                   if rx <= x <= rx + rw and ry <= y <= ry + rh]
+        return min(matched) if matched else 1.0
 
     def spawn_for(self, team, index):
         pts = self.spawn_points.get(team) or self.spawn_points.get('red', [(200, 200)])

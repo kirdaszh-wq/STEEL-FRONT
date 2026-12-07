@@ -35,6 +35,7 @@ class Server:
         self.host_name = 'Хост'
         self.host_queue = host_queue
         self.running = True
+        self.paused = False
         self.discovery_running = False
         self.discovery_sock = None
         self.clients = {}
@@ -422,6 +423,10 @@ class Server:
             if dt <= 0:
                 time.sleep(0.005)
                 continue
+            if self.paused:
+                last = now
+                time.sleep(0.02)
+                continue
             try:
                 self._tick(now, min(dt, 0.1))
             except Exception as exc:
@@ -444,7 +449,7 @@ class Server:
                     tank.respawn(spawn[0], spawn[1], now)
                     self.emit({'t': 'spawn', 'tank': tank.public_state()})
                 continue
-            tank.update_physics(dt, map_rects, now)
+            tank.update_physics(dt, map_rects, now, self.map_data.speed_factor_at(tank.x, tank.y))
             if tank.controls.get('fire'):
                 shell = tank.fire(now)
                 if shell:

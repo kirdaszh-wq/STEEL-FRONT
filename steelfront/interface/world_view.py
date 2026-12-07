@@ -21,6 +21,9 @@ OBSTACLE_COLORS = {
     'bunker': ((86, 90, 82), (60, 63, 57)),
     'wall': ((100, 100, 94), (74, 74, 70)),
     'trench': ((58, 54, 48), (44, 41, 37)),
+    'road': ((78, 76, 72), (60, 58, 54)),
+    'water': ((52, 84, 116), (36, 60, 88)),
+    'mud': ((96, 82, 62), (74, 63, 48)),
 }
 
 _tile_cache = {}
@@ -75,6 +78,28 @@ def draw_obstacles(surface, map_data, camera):
         elif kind == 'trench':
             pygame.draw.rect(surface, base, rect, border_radius=6)
             pygame.draw.rect(surface, dark, rect, 3, border_radius=6)
+        elif kind == 'road':
+            pygame.draw.rect(surface, base, rect)
+            pygame.draw.rect(surface, dark, rect, 2)
+            if rect.w >= rect.h and rect.h >= 12:
+                dash_w = 26
+                for dx in range(6, rect.w - dash_w, dash_w * 2):
+                    pygame.draw.line(surface, (170, 165, 150),
+                                     (rect.x + dx, rect.centery), (rect.x + dx + dash_w, rect.centery), 2)
+            elif rect.h > rect.w and rect.w >= 12:
+                dash_h = 26
+                for dy in range(6, rect.h - dash_h, dash_h * 2):
+                    pygame.draw.line(surface, (170, 165, 150),
+                                     (rect.centerx, rect.y + dy), (rect.centerx, rect.y + dy + dash_h), 2)
+        elif kind == 'water':
+            pygame.draw.ellipse(surface, dark, rect)
+            pygame.draw.ellipse(surface, base, rect.inflate(-8, -8))
+            for i in range(3):
+                t = 0.25 + i * 0.25
+                wy = int(rect.y + rect.h * t)
+                wave = pygame.Surface((int(rect.w * 0.5), 3), pygame.SRCALPHA)
+                pygame.draw.line(wave, (150, 190, 210, 120), (0, 1), (wave.get_width(), 1), 2)
+                surface.blit(wave, (int(rect.x + rect.w * (0.2 + 0.06 * i)), wy))
         elif kind == 'wall':
             pygame.draw.rect(surface, base, rect)
             pygame.draw.rect(surface, dark, rect, 2)

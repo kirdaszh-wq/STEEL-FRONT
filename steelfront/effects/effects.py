@@ -119,6 +119,11 @@ class EffectManager:
                 pygame.draw.circle(surface, (240, 240, 255), (int(x), int(y)), int(4 * (1 - t)) + 1)
             elif fx.kind == 'blocked':
                 self._spark(surface, fx, (180, 180, 180), 6, 0.4)
+            elif fx.kind == 'dust':
+                r = int(8 + 14 * t)
+                part = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA)
+                pygame.draw.circle(part, (120, 108, 88, int(90 * (1 - t))), (r, r), r)
+                surface.blit(part, (x - r, y - r))
             elif fx.kind == 'explosion':
                 r = int(fx.data.get('r', 60) * (0.4 + t))
                 exp = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA)

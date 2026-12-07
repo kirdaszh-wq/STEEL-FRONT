@@ -44,4 +44,5 @@ def record_battle(profile, kills, deaths):
     profile['kills'] = int(profile.get('kills', 0)) + int(kills)
     profile['deaths'] = int(profile.get('deaths', 0)) + int(deaths)
     profile['battles'] = int(profile.get('battles', 0)) + 1
+    profile['best_kills'] = max(int(profile.get('best_kills', 0)), int(kills))
     save_profile(profile)
