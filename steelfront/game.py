@@ -42,6 +42,7 @@ class Game:
         self.faction = self.profile.get('vehicle', '') or None
         self.selected_vehicle = self._restore_vehicle()
         self.mode = 'team'
+        self.game_mode = 'team'
         self.room_name_text = 'Комната'
         self.room_password_text = ''
         self.bots_count = 3
@@ -144,6 +145,7 @@ class Game:
         self.disconnect()
         self.net_queue = queue.Queue(maxsize=5000)
         mode = self.mode
+        self.game_mode = mode
         self.server = Server(PORT, self.net_queue, self.room_name_text, self.room_password_text,
                              era=self.era, map_id=map_data.id, mode=mode, map_data=map_data,
                              bots=self.bots_count if mode == 'practice' else 0)
@@ -244,6 +246,7 @@ class Game:
                 self.you.update(tank)
         elif t == 'welcome':
             self.local_id = msg.get('id')
+            self.game_mode = msg.get('game_mode', self.game_mode)
             self.current_map = load_map(msg.get('map'))
             self.time_left = msg.get('match_duration', MATCH_DURATION)
             self.players = msg.get('players', [])
@@ -572,6 +575,7 @@ class Game:
 
     def _choose_mode(self, mode):
         self.mode = mode
+        self.game_mode = mode
         if mode == 'practice':
             self.state = 'practice_setup'
         else:
