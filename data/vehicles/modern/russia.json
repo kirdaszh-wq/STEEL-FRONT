@@ -1,0 +1,37 @@
+{
+  "faction": "russia",
+  "vehicles": [
+    {
+      "id": "mod_t72b3", "name": "Т-72Б3", "class": "mbt", "year": 2011,
+      "mass": 46.0, "hp": 1750,
+      "speed": {"max": 60, "accel": 125, "hull_turn": 40, "turret_turn": 36},
+      "armor": {"hull": {"front": 520, "side": 110, "rear": 50}, "turret": {"front": 560, "side": 160, "rear": 80}},
+      "gun": {"name": "125 мм 2А46М", "penetration": 550, "damage": 400, "reload": 7.0, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 74, "width": 38, "hull_w": 34, "turret": {"shape": "dome", "l": 30, "w": 28}, "gun_len": 50, "road_wheels": 6}
+    },
+    {
+      "id": "mod_t80u", "name": "Т-80У", "class": "mbt", "year": 1985,
+      "mass": 46.0, "hp": 1800,
+      "speed": {"max": 70, "accel": 135, "hull_turn": 42, "turret_turn": 38},
+      "armor": {"hull": {"front": 560, "side": 115, "rear": 55}, "turret": {"front": 600, "side": 170, "rear": 85}},
+      "gun": {"name": "125 мм 2А46М-1", "penetration": 570, "damage": 410, "reload": 6.8, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 74, "width": 38, "hull_w": 34, "turret": {"shape": "dome", "l": 30, "w": 28}, "gun_len": 52, "road_wheels": 6}
+    },
+    {
+      "id": "mod_t90m", "name": "Т-90М", "class": "mbt", "year": 2020,
+      "mass": 48.0, "hp": 1850,
+      "speed": {"max": 60, "accel": 128, "hull_turn": 41, "turret_turn": 38},
+      "armor": {"hull": {"front": 620, "side": 130, "rear": 60}, "turret": {"front": 680, "side": 190, "rear": 95}},
+      "gun": {"name": "125 мм 2А46М-5", "penetration": 600, "damage": 420, "reload": 6.6, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 76, "width": 38, "hull_w": 34, "turret": {"shape": "wedge", "l": 32, "w": 30}, "gun_len": 52, "road_wheels": 6}
+    },
+    {
+      "id": "mod_t14", "name": "Т-14 «Армата»", "class": "mbt", "year": 2015,
+      "mass": 55.0, "hp": 2000,
+      "speed": {"max": 75, "accel": 140, "hull_turn": 44, "turret_turn": 46},
+      "armor": {"hull": {"front": 700, "side": 150, "rear": 70}, "turret": {"front": 750, "side": 200, "rear": 100}},
+      "gun": {"name": "125 мм 2А82-1М", "penetration": 660, "damage": 440, "reload": 5.6, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 80, "width": 40, "hull_w": 36, "turret": {"shape": "dome", "l": 28, "w": 26}, "gun_len": 56, "road_wheels": 7}
+    }
+  ]
+}

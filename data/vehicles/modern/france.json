@@ -1,0 +1,29 @@
+{
+  "faction": "france",
+  "vehicles": [
+    {
+      "id": "mod_leclerc", "name": "Leclerc", "class": "mbt", "year": 1992,
+      "mass": 56.0, "hp": 1800,
+      "speed": {"max": 72, "accel": 140, "hull_turn": 44, "turret_turn": 46},
+      "armor": {"hull": {"front": 610, "side": 125, "rear": 60}, "turret": {"front": 700, "side": 185, "rear": 90}},
+      "gun": {"name": "120 mm F1", "penetration": 610, "damage": 420, "reload": 5.4, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 78, "width": 38, "hull_w": 35, "turret": {"shape": "wedge", "l": 32, "w": 30}, "gun_len": 52, "road_wheels": 6}
+    },
+    {
+      "id": "mod_amx10rc", "name": "AMX-10 RC", "class": "light", "year": 1981,
+      "mass": 16.0, "hp": 850,
+      "speed": {"max": 85, "accel": 155, "hull_turn": 50, "turret_turn": 44},
+      "armor": {"hull": {"front": 60, "side": 40, "rear": 30}, "turret": {"front": 60, "side": 40, "rear": 30}},
+      "gun": {"name": "105 mm F2", "penetration": 280, "damage": 290, "reload": 6.8, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 72, "width": 32, "hull_w": 29, "turret": {"shape": "wedge", "l": 26, "w": 24}, "gun_len": 46, "road_wheels": 6, "wheeled": true}
+    },
+    {
+      "id": "mod_vbci", "name": "VBCI", "class": "ifv", "year": 2008,
+      "mass": 28.5, "hp": 1000,
+      "speed": {"max": 100, "accel": 160, "hull_turn": 52, "turret_turn": 44},
+      "armor": {"hull": {"front": 110, "side": 70, "rear": 40}, "turret": {"front": 110, "side": 70, "rear": 40}},
+      "gun": {"name": "25 мм M811", "penetration": 95, "damage": 70, "reload": 0.8, "auto": true, "ammo": ["apfsds", "he_mt"]},
+      "sprite": {"length": 70, "width": 34, "hull_w": 31, "turret": {"shape": "square", "l": 22, "w": 20}, "gun_len": 28, "road_wheels": 8, "wheeled": true}
+    }
+  ]
+}

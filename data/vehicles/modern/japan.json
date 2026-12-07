@@ -1,0 +1,29 @@
+{
+  "faction": "japan",
+  "vehicles": [
+    {
+      "id": "mod_type90", "name": "Type 90", "class": "mbt", "year": 1990,
+      "mass": 50.0, "hp": 1800,
+      "speed": {"max": 70, "accel": 135, "hull_turn": 42, "turret_turn": 42},
+      "armor": {"hull": {"front": 580, "side": 120, "rear": 60}, "turret": {"front": 660, "side": 180, "rear": 90}},
+      "gun": {"name": "120 мм Rheinmetall", "penetration": 610, "damage": 420, "reload": 5.8, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 76, "width": 38, "hull_w": 35, "turret": {"shape": "wedge", "l": 32, "w": 30}, "gun_len": 52, "road_wheels": 6}
+    },
+    {
+      "id": "mod_type10", "name": "Type 10", "class": "mbt", "year": 2012,
+      "mass": 48.0, "hp": 1750,
+      "speed": {"max": 70, "accel": 145, "hull_turn": 46, "turret_turn": 44},
+      "armor": {"hull": {"front": 600, "side": 130, "rear": 60}, "turret": {"front": 690, "side": 190, "rear": 95}},
+      "gun": {"name": "120 мм Type 10", "penetration": 620, "damage": 420, "reload": 5.2, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 76, "width": 38, "hull_w": 35, "turret": {"shape": "wedge", "l": 32, "w": 30}, "gun_len": 52, "road_wheels": 7}
+    },
+    {
+      "id": "mod_type16", "name": "Type 16 MCV", "class": "light", "year": 2017,
+      "mass": 26.0, "hp": 950,
+      "speed": {"max": 100, "accel": 165, "hull_turn": 52, "turret_turn": 44},
+      "armor": {"hull": {"front": 80, "side": 45, "rear": 30}, "turret": {"front": 80, "side": 45, "rear": 30}},
+      "gun": {"name": "105 мм L7", "penetration": 300, "damage": 300, "reload": 6.6, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 72, "width": 32, "hull_w": 29, "turret": {"shape": "wedge", "l": 26, "w": 24}, "gun_len": 44, "road_wheels": 8, "wheeled": true}
+    }
+  ]
+}

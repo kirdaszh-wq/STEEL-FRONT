@@ -1,0 +1,47 @@
+{
+  "faction": "ussr",
+  "vehicles": [
+    {
+      "id": "wwii_t34_85", "name": "Т-34-85", "class": "medium", "year": 1944,
+      "mass": 32.0, "hp": 1150,
+      "speed": {"max": 50, "accel": 120, "hull_turn": 42, "turret_turn": 36},
+      "armor": {"hull": {"front": 90, "side": 45, "rear": 45}, "turret": {"front": 90, "side": 75, "rear": 75}},
+      "gun": {"name": "85 мм ЗиС-С-53", "penetration": 140, "damage": 190, "reload": 5.6, "ammo": ["ap", "he", "apcr"]},
+      "sprite": {"length": 68, "width": 34, "hull_w": 30, "turret": {"shape": "rounded", "l": 24, "w": 22}, "gun_len": 38, "road_wheels": 5}
+    },
+    {
+      "id": "wwii_kv1", "name": "КВ-1", "class": "heavy", "year": 1941,
+      "mass": 45.0, "hp": 1400,
+      "speed": {"max": 34, "accel": 75, "hull_turn": 28, "turret_turn": 26},
+      "armor": {"hull": {"front": 90, "side": 75, "rear": 70}, "turret": {"front": 90, "side": 75, "rear": 75}},
+      "gun": {"name": "76 мм Ф-32", "penetration": 110, "damage": 170, "reload": 6.2, "ammo": ["ap", "he"]},
+      "sprite": {"length": 70, "width": 36, "hull_w": 33, "turret": {"shape": "square", "l": 26, "w": 24}, "gun_len": 30, "road_wheels": 6}
+    },
+    {
+      "id": "wwii_is2", "name": "ИС-2", "class": "heavy", "year": 1944,
+      "mass": 46.0, "hp": 1600,
+      "speed": {"max": 37, "accel": 85, "hull_turn": 30, "turret_turn": 26},
+      "armor": {"hull": {"front": 120, "side": 90, "rear": 60}, "turret": {"front": 160, "side": 90, "rear": 90}},
+      "gun": {"name": "122 мм Д-25Т", "penetration": 175, "damage": 390, "reload": 11.0, "ammo": ["ap", "he"]},
+      "sprite": {"length": 72, "width": 36, "hull_w": 33, "turret": {"shape": "rounded", "l": 28, "w": 26}, "gun_len": 44, "road_wheels": 6}
+    },
+    {
+      "id": "wwii_su85", "name": "СУ-85", "class": "destroyer", "year": 1943,
+      "mass": 29.6, "hp": 1000,
+      "speed": {"max": 47, "accel": 115, "hull_turn": 40, "turret_turn": 22},
+      "armor": {"hull": {"front": 45, "side": 45, "rear": 40}, "turret": {"front": 45, "side": 45, "rear": 40}},
+      "gun": {"name": "85 мм Д-5С", "penetration": 145, "damage": 200, "reload": 5.8, "ammo": ["ap", "he", "apcr"]},
+      "no_turret": true,
+      "sprite": {"length": 66, "width": 33, "hull_w": 30, "turret": {"shape": "casemate", "l": 34, "w": 27}, "gun_len": 40, "road_wheels": 5}
+    },
+    {
+      "id": "wwii_isu152", "name": "ИСУ-152", "class": "destroyer", "year": 1943,
+      "mass": 46.0, "hp": 1300,
+      "speed": {"max": 37, "accel": 80, "hull_turn": 30, "turret_turn": 20},
+      "armor": {"hull": {"front": 90, "side": 90, "rear": 60}, "turret": {"front": 90, "side": 90, "rear": 60}},
+      "gun": {"name": "152 мм МЛ-20С", "penetration": 120, "damage": 520, "reload": 14.0, "ammo": ["ap", "he"]},
+      "no_turret": true,
+      "sprite": {"length": 72, "width": 36, "hull_w": 33, "turret": {"shape": "casemate", "l": 36, "w": 30}, "gun_len": 40, "road_wheels": 6}
+    }
+  ]
+}

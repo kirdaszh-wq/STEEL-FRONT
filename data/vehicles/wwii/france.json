@@ -1,0 +1,30 @@
+{
+  "faction": "france",
+  "vehicles": [
+    {
+      "id": "wwii_char_b1", "name": "Char B1", "class": "heavy", "year": 1936,
+      "mass": 32.0, "hp": 1350,
+      "speed": {"max": 28, "accel": 60, "hull_turn": 24, "turret_turn": 22},
+      "armor": {"hull": {"front": 60, "side": 55, "rear": 45}, "turret": {"front": 55, "side": 45, "rear": 45}},
+      "gun": {"name": "47 mm SA 35", "penetration": 90, "damage": 130, "reload": 4.0, "ammo": ["ap", "he"]},
+      "hull_gun": {"name": "75 mm SA 35", "penetration": 60, "damage": 140, "reload": 6.0, "ammo": ["he"]},
+      "sprite": {"length": 66, "width": 36, "hull_w": 33, "turret": {"shape": "square", "l": 22, "w": 22}, "gun_len": 26, "road_wheels": 8}
+    },
+    {
+      "id": "wwii_somua_s35", "name": "Somua S35", "class": "medium", "year": 1936,
+      "mass": 19.5, "hp": 1000,
+      "speed": {"max": 40, "accel": 95, "hull_turn": 34, "turret_turn": 24},
+      "armor": {"hull": {"front": 55, "side": 40, "rear": 35}, "turret": {"front": 55, "side": 40, "rear": 40}},
+      "gun": {"name": "47 mm SA 35", "penetration": 90, "damage": 130, "reload": 4.2, "ammo": ["ap", "he"]},
+      "sprite": {"length": 60, "width": 30, "hull_w": 27, "turret": {"shape": "rounded", "l": 24, "w": 22}, "gun_len": 26, "road_wheels": 9}
+    },
+    {
+      "id": "wwii_hotchkiss_h39", "name": "Hotchkiss H39", "class": "light", "year": 1939,
+      "mass": 12.0, "hp": 780,
+      "speed": {"max": 36, "accel": 105, "hull_turn": 44, "turret_turn": 28},
+      "armor": {"hull": {"front": 40, "side": 34, "rear": 30}, "turret": {"front": 45, "side": 34, "rear": 30}},
+      "gun": {"name": "37 mm SA 38", "penetration": 55, "damage": 90, "reload": 3.2, "ammo": ["ap", "he"]},
+      "sprite": {"length": 52, "width": 27, "hull_w": 24, "turret": {"shape": "rounded", "l": 20, "w": 19}, "gun_len": 22, "road_wheels": 6}
+    }
+  ]
+}

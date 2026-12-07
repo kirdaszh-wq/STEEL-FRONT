@@ -1,0 +1,29 @@
+{
+  "faction": "usa",
+  "vehicles": [
+    {
+      "id": "wwii_m4_sherman", "name": "M4 Sherman", "class": "medium", "year": 1942,
+      "mass": 30.3, "hp": 1100,
+      "speed": {"max": 42, "accel": 110, "hull_turn": 40, "turret_turn": 38},
+      "armor": {"hull": {"front": 90, "side": 38, "rear": 38}, "turret": {"front": 90, "side": 50, "rear": 50}},
+      "gun": {"name": "75 mm M3", "penetration": 105, "damage": 170, "reload": 4.8, "ammo": ["ap", "he", "apcr"]},
+      "sprite": {"length": 66, "width": 34, "hull_w": 31, "turret": {"shape": "rounded", "l": 26, "w": 24}, "gun_len": 32, "road_wheels": 6}
+    },
+    {
+      "id": "wwii_m18_hellcat", "name": "M18 Hellcat", "class": "destroyer", "year": 1944,
+      "mass": 17.7, "hp": 850,
+      "speed": {"max": 72, "accel": 150, "hull_turn": 48, "turret_turn": 42},
+      "armor": {"hull": {"front": 25, "side": 12, "rear": 12}, "turret": {"front": 25, "side": 12, "rear": 12}},
+      "gun": {"name": "76 mm M1A2", "penetration": 150, "damage": 180, "reload": 4.4, "ammo": ["ap", "he", "apcr"]},
+      "sprite": {"length": 62, "width": 30, "hull_w": 27, "turret": {"shape": "rounded", "l": 24, "w": 22}, "gun_len": 36, "road_wheels": 5}
+    },
+    {
+      "id": "wwii_m26_pershing", "name": "M26 Pershing", "class": "heavy", "year": 1945,
+      "mass": 41.9, "hp": 1450,
+      "speed": {"max": 40, "accel": 95, "hull_turn": 34, "turret_turn": 32},
+      "armor": {"hull": {"front": 110, "side": 50, "rear": 50}, "turret": {"front": 115, "side": 60, "rear": 60}},
+      "gun": {"name": "90 mm M3", "penetration": 180, "damage": 240, "reload": 6.4, "ammo": ["ap", "he", "apcr"]},
+      "sprite": {"length": 72, "width": 36, "hull_w": 33, "turret": {"shape": "rounded", "l": 28, "w": 26}, "gun_len": 42, "road_wheels": 6}
+    }
+  ]
+}

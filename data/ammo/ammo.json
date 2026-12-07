@@ -1,0 +1,72 @@
+{
+  "wwii": {
+    "ap": {
+      "name": "Бронебойный",
+      "short": "ББ",
+      "penetration": 1.0,
+      "damage": 1.0,
+      "speed": 1.0,
+      "color": [235, 235, 140],
+      "ricochet_angle": 70
+    },
+    "apcr": {
+      "name": "Подкалиберный",
+      "short": "ПК",
+      "penetration": 1.25,
+      "damage": 0.85,
+      "speed": 1.25,
+      "color": [255, 255, 210],
+      "ricochet_angle": 62
+    },
+    "he": {
+      "name": "Осколочно-фугасный",
+      "short": "ОФ",
+      "penetration": 0.35,
+      "damage": 1.35,
+      "speed": 0.85,
+      "splash": 90,
+      "color": [255, 170, 90],
+      "ricochet_angle": 80
+    },
+    "heat": {
+      "name": "Кумулятивный",
+      "short": "КС",
+      "penetration": 1.15,
+      "damage": 0.95,
+      "speed": 0.8,
+      "color": [255, 120, 120],
+      "ricochet_angle": 88
+    }
+  },
+  "modern": {
+    "apfsds": {
+      "name": "БОПС",
+      "short": "Б",
+      "penetration": 1.0,
+      "damage": 1.0,
+      "speed": 1.5,
+      "color": [240, 240, 255],
+      "ricochet_angle": 66
+    },
+    "heat_fs": {
+      "name": "Кумулятивный",
+      "short": "КС",
+      "penetration": 0.95,
+      "damage": 1.1,
+      "speed": 0.95,
+      "splash": 70,
+      "color": [255, 130, 110],
+      "ricochet_angle": 88
+    },
+    "he_mt": {
+      "name": "Осколочно-фугасный",
+      "short": "ОФ",
+      "penetration": 0.3,
+      "damage": 1.4,
+      "speed": 0.9,
+      "splash": 110,
+      "color": [255, 170, 90],
+      "ricochet_angle": 80
+    }
+  }
+}

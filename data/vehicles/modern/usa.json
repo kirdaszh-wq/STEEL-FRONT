@@ -1,0 +1,29 @@
+{
+  "faction": "usa",
+  "vehicles": [
+    {
+      "id": "mod_m1a2", "name": "M1A2 Abrams", "class": "mbt", "year": 1992,
+      "mass": 63.0, "hp": 1900,
+      "speed": {"max": 67, "accel": 135, "hull_turn": 43, "turret_turn": 44},
+      "armor": {"hull": {"front": 620, "side": 130, "rear": 60}, "turret": {"front": 720, "side": 190, "rear": 90}},
+      "gun": {"name": "120 mm M256", "penetration": 630, "damage": 430, "reload": 6.2, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 80, "width": 40, "hull_w": 36, "turret": {"shape": "wedge", "l": 34, "w": 32}, "gun_len": 52, "road_wheels": 7}
+    },
+    {
+      "id": "mod_m2_bradley", "name": "M2 Bradley", "class": "ifv", "year": 1981,
+      "mass": 27.6, "hp": 1100,
+      "speed": {"max": 66, "accel": 145, "hull_turn": 46, "turret_turn": 42},
+      "armor": {"hull": {"front": 120, "side": 70, "rear": 40}, "turret": {"front": 120, "side": 70, "rear": 40}},
+      "gun": {"name": "25 mm M242 Bushmaster", "penetration": 100, "damage": 70, "reload": 0.7, "auto": true, "ammo": ["apfsds", "he_mt"]},
+      "sprite": {"length": 70, "width": 36, "hull_w": 32, "turret": {"shape": "square", "l": 22, "w": 22}, "gun_len": 30, "road_wheels": 6}
+    },
+    {
+      "id": "mod_stryker", "name": "Stryker MGS", "class": "light", "year": 2002,
+      "mass": 18.0, "hp": 900,
+      "speed": {"max": 96, "accel": 160, "hull_turn": 52, "turret_turn": 46},
+      "armor": {"hull": {"front": 90, "side": 50, "rear": 30}, "turret": {"front": 90, "side": 50, "rear": 30}},
+      "gun": {"name": "105 mm M68A2", "penetration": 300, "damage": 300, "reload": 7.0, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 74, "width": 34, "hull_w": 31, "turret": {"shape": "square", "l": 24, "w": 24}, "gun_len": 44, "road_wheels": 8, "wheeled": true}
+    }
+  ]
+}

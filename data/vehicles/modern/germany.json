@@ -1,0 +1,29 @@
+{
+  "faction": "germany",
+  "vehicles": [
+    {
+      "id": "mod_leopard1", "name": "Leopard 1", "class": "medium", "year": 1965,
+      "mass": 42.0, "hp": 1450,
+      "speed": {"max": 65, "accel": 140, "hull_turn": 44, "turret_turn": 40},
+      "armor": {"hull": {"front": 70, "side": 35, "rear": 30}, "turret": {"front": 60, "side": 40, "rear": 30}},
+      "gun": {"name": "105 mm L7A3", "penetration": 320, "damage": 320, "reload": 6.5, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 76, "width": 36, "hull_w": 32, "turret": {"shape": "wedge", "l": 30, "w": 28}, "gun_len": 50, "road_wheels": 7}
+    },
+    {
+      "id": "mod_leopard2", "name": "Leopard 2A6", "class": "mbt", "year": 1979,
+      "mass": 62.0, "hp": 1900,
+      "speed": {"max": 68, "accel": 130, "hull_turn": 42, "turret_turn": 42},
+      "armor": {"hull": {"front": 600, "side": 120, "rear": 60}, "turret": {"front": 700, "side": 180, "rear": 90}},
+      "gun": {"name": "120 mm L55", "penetration": 620, "damage": 420, "reload": 6.0, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 80, "width": 40, "hull_w": 36, "turret": {"shape": "wedge", "l": 34, "w": 32}, "gun_len": 54, "road_wheels": 7}
+    },
+    {
+      "id": "mod_puma", "name": "Puma", "class": "ifv", "year": 2010,
+      "mass": 43.0, "hp": 1050,
+      "speed": {"max": 74, "accel": 150, "hull_turn": 48, "turret_turn": 44},
+      "armor": {"hull": {"front": 150, "side": 80, "rear": 40}, "turret": {"front": 140, "side": 80, "rear": 40}},
+      "gun": {"name": "30 mm MK 30-2", "penetration": 140, "damage": 90, "reload": 0.8, "auto": true, "ammo": ["apfsds", "he_mt"]},
+      "sprite": {"length": 72, "width": 34, "hull_w": 31, "turret": {"shape": "square", "l": 22, "w": 22}, "gun_len": 32, "road_wheels": 6, "wheeled": false}
+    }
+  ]
+}

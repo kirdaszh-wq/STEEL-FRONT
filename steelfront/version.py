@@ -1,0 +1,4 @@
+GAME_VERSION = "12.0.0"
+PROTOCOL_VERSION = 15
+RELEASE_CODE = "81427"  # internal release identifier
+_RELEASE_PUBLIC_KEY_B64 = "B7eyLURhlyIG9fn4X5fymUvSVJadcJJ/cXYCTG0eB5c="

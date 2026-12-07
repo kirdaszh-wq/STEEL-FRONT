@@ -1,0 +1,21 @@
+{
+  "faction": "japan",
+  "vehicles": [
+    {
+      "id": "wwii_type95_hago", "name": "Type 95 Ha-Go", "class": "light", "year": 1936,
+      "mass": 7.4, "hp": 700,
+      "speed": {"max": 45, "accel": 120, "hull_turn": 50, "turret_turn": 34},
+      "armor": {"hull": {"front": 12, "side": 10, "rear": 10}, "turret": {"front": 12, "side": 10, "rear": 10}},
+      "gun": {"name": "37 мм Type 94", "penetration": 45, "damage": 80, "reload": 3.0, "ammo": ["ap", "he"]},
+      "sprite": {"length": 50, "width": 26, "hull_w": 23, "turret": {"shape": "rounded", "l": 18, "w": 17}, "gun_len": 20, "road_wheels": 4}
+    },
+    {
+      "id": "wwii_type97_chiha", "name": "Type 97 Chi-Ha", "class": "medium", "year": 1938,
+      "mass": 15.0, "hp": 920,
+      "speed": {"max": 38, "accel": 100, "hull_turn": 42, "turret_turn": 30},
+      "armor": {"hull": {"front": 25, "side": 20, "rear": 20}, "turret": {"front": 25, "side": 20, "rear": 20}},
+      "gun": {"name": "57 мм Type 97", "penetration": 60, "damage": 120, "reload": 4.0, "ammo": ["ap", "he"]},
+      "sprite": {"length": 58, "width": 29, "hull_w": 26, "turret": {"shape": "rounded", "l": 22, "w": 20}, "gun_len": 24, "road_wheels": 8}
+    }
+  ]
+}

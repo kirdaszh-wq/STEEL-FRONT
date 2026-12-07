@@ -1,0 +1,14 @@
+{
+  "wwii": {
+    "id": "wwii",
+    "name": "Вторая мировая (1939-1945)",
+    "description": "Историческая бронетехника 1939-1945 годов.",
+    "default_map": "wwii_eastern_front"
+  },
+  "modern": {
+    "id": "modern",
+    "name": "Современность",
+    "description": "Современные основные боевые танки и боевые машины.",
+    "default_map": "modern_city"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "faction": "uk",
+  "vehicles": [
+    {
+      "id": "wwii_churchill", "name": "Churchill VII", "class": "heavy", "year": 1941,
+      "mass": 40.0, "hp": 1450,
+      "speed": {"max": 24, "accel": 65, "hull_turn": 26, "turret_turn": 26},
+      "armor": {"hull": {"front": 152, "side": 95, "rear": 50}, "turret": {"front": 152, "side": 95, "rear": 95}},
+      "gun": {"name": "75 mm Mk V", "penetration": 110, "damage": 175, "reload": 5.6, "ammo": ["ap", "he"]},
+      "sprite": {"length": 70, "width": 36, "hull_w": 33, "turret": {"shape": "square", "l": 26, "w": 25}, "gun_len": 32, "road_wheels": 11}
+    },
+    {
+      "id": "wwii_cromwell", "name": "Cromwell", "class": "medium", "year": 1944,
+      "mass": 27.9, "hp": 1050,
+      "speed": {"max": 64, "accel": 140, "hull_turn": 46, "turret_turn": 40},
+      "armor": {"hull": {"front": 75, "side": 32, "rear": 32}, "turret": {"front": 75, "side": 40, "rear": 40}},
+      "gun": {"name": "75 mm Mk V", "penetration": 110, "damage": 170, "reload": 4.6, "ammo": ["ap", "he"]},
+      "sprite": {"length": 66, "width": 33, "hull_w": 30, "turret": {"shape": "square", "l": 24, "w": 23}, "gun_len": 32, "road_wheels": 5}
+    },
+    {
+      "id": "wwii_comet", "name": "Comet I", "class": "medium", "year": 1944,
+      "mass": 32.5, "hp": 1200,
+      "speed": {"max": 51, "accel": 125, "hull_turn": 42, "turret_turn": 38},
+      "armor": {"hull": {"front": 75, "side": 45, "rear": 45}, "turret": {"front": 100, "side": 60, "rear": 60}},
+      "gun": {"name": "77 mm HV", "penetration": 165, "damage": 200, "reload": 5.2, "ammo": ["ap", "apcr", "he"]},
+      "sprite": {"length": 68, "width": 34, "hull_w": 31, "turret": {"shape": "rounded", "l": 26, "w": 24}, "gun_len": 40, "road_wheels": 5}
+    }
+  ]
+}

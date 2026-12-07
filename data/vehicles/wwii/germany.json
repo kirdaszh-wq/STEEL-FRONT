@@ -1,0 +1,46 @@
+{
+  "faction": "germany",
+  "vehicles": [
+    {
+      "id": "wwii_pziv_g", "name": "Panzer IV", "class": "medium", "year": 1939,
+      "mass": 25.0, "hp": 980,
+      "speed": {"max": 42, "accel": 110, "hull_turn": 38, "turret_turn": 34},
+      "armor": {"hull": {"front": 80, "side": 30, "rear": 20}, "turret": {"front": 50, "side": 30, "rear": 30}},
+      "gun": {"name": "7.5 cm KwK 40", "penetration": 135, "damage": 180, "reload": 4.6, "ammo": ["ap", "he", "apcr"]},
+      "sprite": {"length": 66, "width": 33, "hull_w": 29, "turret": {"shape": "trapezoid", "l": 26, "w": 22}, "gun_len": 36, "road_wheels": 8}
+    },
+    {
+      "id": "wwii_panther", "name": "Panther", "class": "medium", "year": 1943,
+      "mass": 44.8, "hp": 1350,
+      "speed": {"max": 46, "accel": 100, "hull_turn": 36, "turret_turn": 32},
+      "armor": {"hull": {"front": 150, "side": 40, "rear": 30}, "turret": {"front": 110, "side": 45, "rear": 45}},
+      "gun": {"name": "7.5 cm KwK 42", "penetration": 185, "damage": 220, "reload": 5.4, "ammo": ["ap", "apcr", "he"]},
+      "sprite": {"length": 74, "width": 36, "hull_w": 32, "turret": {"shape": "rounded", "l": 28, "w": 24}, "gun_len": 46, "road_wheels": 8}
+    },
+    {
+      "id": "wwii_tiger_i", "name": "Tiger I", "class": "heavy", "year": 1942,
+      "mass": 57.0, "hp": 1550,
+      "speed": {"max": 38, "accel": 80, "hull_turn": 30, "turret_turn": 28},
+      "armor": {"hull": {"front": 100, "side": 80, "rear": 80}, "turret": {"front": 100, "side": 80, "rear": 80}},
+      "gun": {"name": "8.8 cm KwK 36", "penetration": 160, "damage": 240, "reload": 6.5, "ammo": ["ap", "apcr", "he"]},
+      "sprite": {"length": 76, "width": 38, "hull_w": 34, "turret": {"shape": "horseshoe", "l": 30, "w": 26}, "gun_len": 40, "road_wheels": 8}
+    },
+    {
+      "id": "wwii_tiger_ii", "name": "Tiger II", "class": "heavy", "year": 1944,
+      "mass": 69.8, "hp": 1750,
+      "speed": {"max": 34, "accel": 70, "hull_turn": 26, "turret_turn": 24},
+      "armor": {"hull": {"front": 180, "side": 80, "rear": 80}, "turret": {"front": 185, "side": 80, "rear": 80}},
+      "gun": {"name": "8.8 cm KwK 43", "penetration": 225, "damage": 280, "reload": 8.0, "ammo": ["ap", "apcr", "he"]},
+      "sprite": {"length": 80, "width": 40, "hull_w": 36, "turret": {"shape": "rounded", "l": 32, "w": 28}, "gun_len": 48, "road_wheels": 9}
+    },
+    {
+      "id": "wwii_stug3", "name": "StuG III", "class": "destroyer", "year": 1940,
+      "mass": 23.9, "hp": 900,
+      "speed": {"max": 40, "accel": 105, "hull_turn": 36, "turret_turn": 22},
+      "armor": {"hull": {"front": 80, "side": 30, "rear": 20}, "turret": {"front": 50, "side": 30, "rear": 30}},
+      "gun": {"name": "7.5 cm StuK 40", "penetration": 130, "damage": 190, "reload": 4.8, "ammo": ["ap", "he", "apcr"]},
+      "no_turret": true,
+      "sprite": {"length": 64, "width": 32, "hull_w": 29, "turret": {"shape": "casemate", "l": 34, "w": 26}, "gun_len": 38, "road_wheels": 6}
+    }
+  ]
+}

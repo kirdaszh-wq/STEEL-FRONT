@@ -1,0 +1,29 @@
+{
+  "faction": "uk",
+  "vehicles": [
+    {
+      "id": "mod_challenger1", "name": "Challenger 1", "class": "mbt", "year": 1983,
+      "mass": 62.0, "hp": 1850,
+      "speed": {"max": 56, "accel": 120, "hull_turn": 38, "turret_turn": 38},
+      "armor": {"hull": {"front": 600, "side": 120, "rear": 60}, "turret": {"front": 680, "side": 180, "rear": 90}},
+      "gun": {"name": "120 mm L11A5", "penetration": 560, "damage": 410, "reload": 6.8, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 78, "width": 38, "hull_w": 35, "turret": {"shape": "wedge", "l": 32, "w": 30}, "gun_len": 50, "road_wheels": 6}
+    },
+    {
+      "id": "mod_challenger2", "name": "Challenger 2", "class": "mbt", "year": 1998,
+      "mass": 62.5, "hp": 1950,
+      "speed": {"max": 59, "accel": 122, "hull_turn": 39, "turret_turn": 40},
+      "armor": {"hull": {"front": 650, "side": 135, "rear": 65}, "turret": {"front": 780, "side": 200, "rear": 100}},
+      "gun": {"name": "120 mm L30A1", "penetration": 620, "damage": 430, "reload": 6.4, "ammo": ["apfsds", "heat_fs", "he_mt"]},
+      "sprite": {"length": 80, "width": 40, "hull_w": 36, "turret": {"shape": "wedge", "l": 34, "w": 32}, "gun_len": 52, "road_wheels": 6}
+    },
+    {
+      "id": "mod_ajax", "name": "Ajax", "class": "ifv", "year": 2020,
+      "mass": 32.0, "hp": 1050,
+      "speed": {"max": 70, "accel": 145, "hull_turn": 46, "turret_turn": 42},
+      "armor": {"hull": {"front": 130, "side": 80, "rear": 40}, "turret": {"front": 130, "side": 80, "rear": 40}},
+      "gun": {"name": "40 mm CTAS", "penetration": 130, "damage": 85, "reload": 0.9, "auto": true, "ammo": ["apfsds", "he_mt"]},
+      "sprite": {"length": 72, "width": 34, "hull_w": 31, "turret": {"shape": "square", "l": 22, "w": 22}, "gun_len": 32, "road_wheels": 8, "wheeled": true}
+    }
+  ]
+}
