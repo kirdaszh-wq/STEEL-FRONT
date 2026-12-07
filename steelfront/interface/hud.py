@@ -58,11 +58,11 @@ class HUD:
         pygame.draw.rect(surface, ACCENT, ammo, 2, border_radius=8)
         text(surface, 'Боеприпас', 'small', ACCENT_BRIGHT, (ammo.x + 12, ammo.y + 6))
         ammo_list = self.game.ammo_list
-        for i, ammo in enumerate(ammo_list[:3]):
+        for i, a in enumerate(ammo_list[:3]):
             selected = i == self.game.ammo_index
             color = ACCENT_BRIGHT if selected else TEXT_DIM
-            count = self.game.ammo_counts.get(ammo.id, 0)
-            prefix = f'{i + 1}. {ammo.short}'
+            count = self.game.ammo_counts.get(a.id, 0)
+            prefix = f'{i + 1}. {a.short}'
             text(surface, f'{prefix}  x{count}', 'small', color, (ammo.x + 12, ammo.y + 28 + i * 16), shadow=False)
 
     def _draw_top_panel(self, surface, scores, time_left, fonts_dict, w):
